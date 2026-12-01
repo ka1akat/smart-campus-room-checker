@@ -45,7 +45,33 @@ test("T5 duration 121 -> validation error", () => {
   const r = run("11:30", 121);
   assert.equal(r.isValidationError, true);
   assert.equal(r.reasonCode, REASON_CODE.INVALID_DURATION);
-  assert.match(r.message, /at most 120/);
+  assert.equal(r.available, false);
+  assert.equal(
+    r.message,
+    "Duration is 121 minutes, but the maximum is 120 minutes. Please enter a value from 1 to 120.",
+  );
+});
+
+test("Issue #5 regression: 0, 120 and 121 minutes; bookings unchanged", () => {
+  const bookings = structuredClone(ROOM.bookings);
+  const before = structuredClone(bookings);
+
+  const zero = run("11:30", 0, false, bookings);
+  assert.equal(zero.reasonCode, REASON_CODE.INVALID_DURATION);
+  assert.match(zero.message, /greater than 0/);
+
+  const max = run("11:30", 120, false, bookings);
+  assert.equal(max.available, true);
+  assert.equal(max.reasonCode, REASON_CODE.OK);
+
+  const tooLong = run("11:30", 121, false, bookings);
+  assert.equal(tooLong.available, false);
+  assert.equal(tooLong.isValidationError, true);
+  assert.equal(tooLong.reasonCode, REASON_CODE.INVALID_DURATION);
+  assert.match(tooLong.message, /Duration is 121 minutes/);
+  assert.match(tooLong.message, /from 1 to 120/);
+
+  assert.deepEqual(bookings, before);
 });
 
 test("T6 past start 08:00 + 30 -> validation error", () => {
