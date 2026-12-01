@@ -97,7 +97,7 @@ test at tests/contract.test.js:44:1
   
   'Duration is 121 minutes, but the maximum is 120 minutes. Please enter a value from 1 to 120.'
   
-      at TestContext.<anonymous> (file:///Users/karakatzaslan/smart-campus-room-checker/tests/contract.test.js:48:10)
+      at TestContext.<anonymous> (file://<project>/tests/contract.test.js:48:10)
       at Test.runInAsyncScope (node:async_hooks:226:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
