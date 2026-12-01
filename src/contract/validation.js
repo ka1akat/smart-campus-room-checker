@@ -34,7 +34,10 @@ export function validateRequest({ startMinutes, durationMinutes, now }) {
     return invalid(REASON_CODE.INVALID_DURATION, "Duration must be greater than 0 minutes.");
   }
   if (durationMinutes > MAX_DURATION_MINUTES) {
-    return invalid(REASON_CODE.INVALID_DURATION, `Duration must be at most ${MAX_DURATION_MINUTES} minutes.`);
+    return invalid(
+      REASON_CODE.INVALID_DURATION,
+      `Duration is ${durationMinutes} minutes, but the maximum is ${MAX_DURATION_MINUTES} minutes. Please enter a value from 1 to ${MAX_DURATION_MINUTES}.`,
+    );
   }
   if (startMinutes + durationMinutes > MINUTES_IN_DAY) {
     return invalid(REASON_CODE.ENDS_AFTER_MIDNIGHT, "The booking must end by 24:00.");
